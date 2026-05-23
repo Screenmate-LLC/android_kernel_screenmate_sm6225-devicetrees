@@ -1,0 +1,25 @@
+&pm6125_gpios {
+	pm6125_usbid_vbus_detect {
+		pm6125_usbid_detect_default: pm6125_usbid_detect_default {
+			pins = "gpio6";
+			function = "gpio";
+			input-enable;
+			bias-disable;
+		};
+
+		pm6125_vbus_detect_default: pm6125_vbus_detect_default {
+			pins = "gpio9";
+			function = "gpio";
+			input-enable;
+			bias-disable;
+		};
+
+		pm6125_typea_out_default: pm6125_typea_out_default {
+			pins = "gpio2";
+			function = "gpio";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+};

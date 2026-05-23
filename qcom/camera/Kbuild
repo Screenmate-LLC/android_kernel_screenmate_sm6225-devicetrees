@@ -1,0 +1,11 @@
+DTC_INCLUDE += $(srctree)/../sm6225-modules/qcom/opensource/camera-kernel
+
+ifeq ($(CONFIG_TARGET_PRODUCT_SCREENMATE_ONE), y)
+include $(srctree)/$(src)/config/screenmate_one.mk
+else
+include $(srctree)/$(src)/config/bengal.mk
+endif
+
+always-y	:= $(dtbo-y) $(dtb-y)
+subdir-y	:= $(dts-dirs)
+clean-files	:= *.dtb *.dtbo

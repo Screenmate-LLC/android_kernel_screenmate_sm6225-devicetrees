@@ -1,0 +1,11 @@
+#include "khaje-sde-display-idp.dtsi"
+
+&qupv3_se2_i2c {
+        synaptics_tcm@20 {
+                status = "disabled";
+        };
+
+        novatek@62 {
+                status = "disabled";
+        };
+};

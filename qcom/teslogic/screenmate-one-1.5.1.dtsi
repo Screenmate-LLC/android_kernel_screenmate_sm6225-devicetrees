@@ -1,0 +1,26 @@
+#include "screenmate-one-1.5.dtsi"
+
+&qupv3_se1_i2c {
+	mfi@10 {
+		compatible = "teslogic,mfi";
+		reg = <0x10>;
+		reset-gpios = <&tlmm 69 GPIO_ACTIVE_HIGH>;
+		status = "ok";
+	};
+};
+
+&usb0 {
+	extcon = <&teslogic_usb>;
+
+	dwc3@4e00000 {
+		extcon = <&teslogic_usb>;
+	};
+};
+
+&soc {
+	teslogic_usb: teslogic-usb {
+		compatible = "teslogic,usb-workaround";
+		switch-gpios = <&tlmm 85 0>;
+		status = "ok";
+	};
+};

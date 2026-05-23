@@ -1,0 +1,9 @@
+// Add USB OTG support
+&usb0 {
+	usb-role-switch;
+
+	dwc3@4e00000 {
+		dr_mode = "otg";
+		usb-role-switch;
+	};
+};

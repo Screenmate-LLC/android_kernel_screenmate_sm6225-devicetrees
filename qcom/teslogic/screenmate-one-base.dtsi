@@ -1,0 +1,7 @@
+/* Base DTS */
+#include "../khaje-idp.dtsi"
+
+/* Overrides */
+#include "khaje-teslogic.dtsi"
+#include "khaje-usb-teslogic.dtsi"
+#include "khaje-pinctrl-teslogic.dtsi"

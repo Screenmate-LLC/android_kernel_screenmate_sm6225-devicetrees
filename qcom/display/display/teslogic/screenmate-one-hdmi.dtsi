@@ -1,0 +1,78 @@
+#include "screenmate-one-common.dtsi"
+
+#include "dsi-panel-ext-bridge-lt9611-1080p.dtsi"
+#include "dsi-panel-ext-bridge-lt9611-1200p.dtsi"
+
+&dsi_ext_bridge_lt9611_1080p {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 1e 08 07 18 22 08
+				08 08 02 04 1a 0c 00];
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
+&dsi_ext_bridge_lt9611_1200p {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 1e 08 07 18 22 08
+				08 08 02 04 1a 0c 00];
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
+&sde_dsi {
+	qcom,dsi-default-panel = <&dsi_ext_bridge_lt9611_1200p>;
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			ext_dsi_0_out: endpoint {
+				remote-endpoint = <&lt9611_in_0>;
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+	qcom,ext-bridge = <&lt9611>;
+};
+
+&qupv3_se2_i2c {
+	status = "okay";
+
+	lt9611: lt9611@39 {
+		compatible = "lontium,lt9611";
+		reg = <0x39>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <80 0x0>;
+		interrupt-names = "lt_irq";
+
+		reset-gpios = <&tlmm 82 0x0>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&lontium_reset_active>, <&lontium_irq_active>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				lt9611_in_0: endpoint {
+					remote-endpoint = <&ext_dsi_0_out>;
+				};
+			};
+		};
+	};
+};
