@@ -1,39 +1,11 @@
 #include "screenmate-one-common.dtsi"
 
 #include "dsi-panel-ext-bridge-lt8911exb-1200p.dtsi"
-#include "dsi-panel-ext-bridge-lt8911exb-2200x1300.dtsi"
-#include "dsi-panel-ext-bridge-lt8911exb-2560x1600.dtsi"
 
 &dsi_ext_bridge_lt8911exb_1200p {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,mdss-dsi-display-timings {
 		timing@0 {
-			qcom,mdss-dsi-panel-phy-timings = [00 1e 08 07 18 22 08
-				08 08 02 04 1a 0c 00];
-			qcom,display-topology = <1 0 1>;
-			qcom,default-topology-index = <0>;
-		};
-	};
-};
-
-&dsi_ext_bridge_lt8911exb_2200x1300 {
-	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
-	qcom,mdss-dsi-display-timings {
-		timing@0 {
-			/* TODO: check timings */
-			qcom,mdss-dsi-panel-phy-timings = [00 1e 08 07 18 22 08
-				08 08 02 04 1a 0c 00];
-			qcom,display-topology = <1 0 1>;
-			qcom,default-topology-index = <0>;
-		};
-	};
-};
-
-&dsi_ext_bridge_lt8911exb_2560x1600 {
-	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
-	qcom,mdss-dsi-display-timings {
-		timing@0 {
-			/* TODO: check timings */
 			qcom,mdss-dsi-panel-phy-timings = [00 1e 08 07 18 22 08
 				08 08 02 04 1a 0c 00];
 			qcom,display-topology = <1 0 1>;
@@ -76,7 +48,7 @@
 		interrupts = <80 0x0>;
 		interrupt-names = "lt_irq";
 
-		reset-gpios = <&tlmm 82 0x0>;
+		reset-gpios = <&tlmm 86 0x0>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&lontium_reset_active>, <&lontium_irq_active>;
