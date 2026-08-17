@@ -7,7 +7,9 @@ dtbo-$(CONFIG_ARCH_KHAJE) += \
 	display/screenmate-one-1.5.1-sde-display.dtbo \
 	display/screenmate-one-1.6.x-sde-display.dtbo \
 	display/screenmate-one-1.7.3-sde-display.dtbo \
-	display/screenmate-one-dp-1.0-sde-display.dtbo
+	display/screenmate-one-dp-1.0-sde-display.dtbo \
+	display/screenmate-one-dp-1.1-sde-display.dtbo \
+	display/screenmate-one-dp-1.2-sde-display.dtbo
 
 else
 ifneq ($(CONFIG_ARCH_QTI_VM), y)

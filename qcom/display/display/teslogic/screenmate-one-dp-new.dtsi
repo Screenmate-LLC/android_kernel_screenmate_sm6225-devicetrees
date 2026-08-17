@@ -1,0 +1,79 @@
+#include "screenmate-one-common.dtsi"
+
+#include "dsi-panel-ext-bridge-lt9711.dtsi"
+
+&dsi_ext_bridge_lt9711 {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+		};
+		timing@1 {
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+		};
+		timing@2 {
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
+
+&sde_dsi {
+	qcom,dsi-default-panel = <&dsi_ext_bridge_lt9711>;
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			ext_dsi_0_out: endpoint {
+				remote-endpoint = <&lt9711_in_0>;
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+	qcom,ext-bridge = <&lt9711>;
+
+	// LET IT BURN LET IT BURN
+	qcom,sde-mixer-linewidth = <4096>;
+	qcom,sde-sspp-linewidth = <2560>;
+};
+
+&qupv3_se2_i2c {
+	status = "okay";
+
+	lt9711: lt9711@41 {
+		compatible = "lontium,lt9711";
+		reg = <0x41>;
+
+		lt9711,mipi-lanes-count = <4>;
+		lt9711,edp-lanes-count = <2>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <80 0x0>;
+		interrupt-names = "lt_irq";
+
+		reset-gpios = <&tlmm 86 0x0>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&lontium_reset_active>, <&lontium_irq_active>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				lt9711_in_0: endpoint {
+					remote-endpoint = <&ext_dsi_0_out>;
+				};
+			};
+		};
+	};
+};

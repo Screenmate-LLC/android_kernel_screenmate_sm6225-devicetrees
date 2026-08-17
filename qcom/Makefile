@@ -17,7 +17,9 @@ SCREENMATE_ONE_OVERLAY := \
 	screenmate-one-1.5.1-overlay.dtbo \
 	screenmate-one-1.6.x-overlay.dtbo \
 	screenmate-one-1.7.3-overlay.dtbo \
-	screenmate-one-dp-1.0-overlay.dtbo
+	screenmate-one-dp-1.0-overlay.dtbo \
+	screenmate-one-dp-1.1-overlay.dtbo \
+	screenmate-one-dp-1.2-overlay.dtbo
 
 ifeq ($(CONFIG_TARGET_PRODUCT_SCREENMATE_ONE),y)
 dtb-y += $(SCREENMATE_ONE_OVERLAY) $(KHAJE_BASE_DTB)
