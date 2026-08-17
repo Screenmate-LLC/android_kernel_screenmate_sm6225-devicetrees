@@ -58,7 +58,7 @@
 		interrupts = <80 0x0>;
 		interrupt-names = "lt_irq";
 
-		reset-gpios = <&tlmm 82 0x0>;
+		reset-gpios = <&tlmm 86 0x0>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&lontium_reset_active>, <&lontium_irq_active>;

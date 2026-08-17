@@ -2,12 +2,12 @@
     lontium_pins: lontium_pins {
 		lontium_reset_active: lontium_reset_active {
 			mux {
-				pins = "gpio82";
+				pins = "gpio86";
 				function = "gpio";
 			};
 
 			config {
-				pins = "gpio82";
+				pins = "gpio86";
 				drive-strength = <8>;
 				bias-pull-up;
 				output-high;
