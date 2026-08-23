@@ -28,3 +28,7 @@
 		};
 	};
 };
+
+&qupv3_se2_i2c {
+	qcom,clk-freq-out = <100000>;
+};
