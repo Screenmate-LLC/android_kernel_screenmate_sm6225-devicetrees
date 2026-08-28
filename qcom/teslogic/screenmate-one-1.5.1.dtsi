@@ -24,3 +24,18 @@
 		status = "ok";
 	};
 };
+
+// LEDs
+&soc {
+	boot_leds: boot-leds {
+		compatible = "gpio-leds";
+		status = "ok";
+
+		led-heartbeat {
+			label = "heartbeat";
+			gpios = <&tlmm 93 GPIO_ACTIVE_HIGH>;
+			default-state = "off";
+			panic-indicator;
+		};
+	};
+};

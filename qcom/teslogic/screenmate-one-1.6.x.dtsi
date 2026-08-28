@@ -1,1 +1,9 @@
 #include "screenmate-one-1.5.1.dtsi"
+
+&boot_leds {
+    led-nrf-reset {
+        label = "nrf_reset";
+        gpios = <&tlmm 31 GPIO_ACTIVE_HIGH>;
+        default-state = "off";
+    };
+};
