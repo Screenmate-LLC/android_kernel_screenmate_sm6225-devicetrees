@@ -1,10 +1,30 @@
 #include "screenmate-one-1.5.dtsi"
 
+&tlmm {
+	mfi_default: mfi_default {
+		pins = "gpio69";
+		function = "gpio";
+		output-high;
+		bias-disable;
+	};
+
+	teslogic_usb_default: teslogic_usb_default {
+		pins = "gpio85";
+		function = "gpio";
+		output-high;
+		bias-disable;
+	};
+};
+
 &qupv3_se1_i2c {
 	mfi@10 {
 		compatible = "teslogic,mfi";
-		reg = <0x10>;
+		reg = <0x10>, <0x11>;
 		reset-gpios = <&tlmm 69 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-0 = <&mfi_default>;
+		pinctrl-names = "default";
+
 		status = "ok";
 	};
 };
@@ -21,6 +41,10 @@
 	teslogic_usb: teslogic-usb {
 		compatible = "teslogic,usb-workaround";
 		switch-gpios = <&tlmm 85 0>;
+
+		pinctrl-0 = <&teslogic_usb_default>;
+		pinctrl-names = "default";
+
 		status = "ok";
 	};
 };
