@@ -6,8 +6,8 @@
 	lt7911d_reset_default: lt7911d_reset_default {
 		pins = "gpio104";
 		function = "gpio";
-		drive-strength = <2>;
-		bias-pull-up;
+		drive-strength = <4>;
+		bias-disable;
 		output-high;
 	};
 
