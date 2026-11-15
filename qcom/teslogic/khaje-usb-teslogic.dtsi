@@ -2,6 +2,10 @@
 &usb0 {
 	usb-role-switch;
 
+	// Keep hsphy and ssphy powered on at the same time.
+	qcom,disable-host-ssphy-powerdown;
+	/delete-property/ qcom,core-clk-rate-hs;
+
 	dwc3@4e00000 {
 		dr_mode = "otg";
 		usb-role-switch;
