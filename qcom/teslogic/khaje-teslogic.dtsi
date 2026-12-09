@@ -25,3 +25,17 @@
 &aliases {
 	/delete-property/ mmc0;
 };
+
+// Hibernation
+&soc {
+	qcom,power-state {
+		compatible = "qcom,power-state";
+		qcom,subsys-name = "adsp", "cdsp", "modem";
+		qcom,rproc-handle = <&adsp_pas>, <&cdsp_pas>, <&modem_pas>;
+	};
+};
+
+// Let WLAN freeze while the modem is stopped for hibernation
+&icnss {
+	qcom,is_low_power;
+};
